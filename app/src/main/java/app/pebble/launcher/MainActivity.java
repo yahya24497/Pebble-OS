@@ -89,7 +89,7 @@ public class MainActivity extends Activity {
     private SharedPreferences prefs;
     private Skin skin;
     private float wdp;
-    private long lastSeq = 0;
+    private int lastSeq = 0;
 
     private final List<App> all = new ArrayList<>();
     private final List<App> shown = new ArrayList<>();
