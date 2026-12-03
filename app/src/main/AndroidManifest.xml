@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Only used to fetch the Google web fonts. Remove this line to stay fully offline (system fonts are used instead). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <!-- Lets the launcher see the other apps that have a launcher icon (needed on Android 11 and newer). -->
     <queries>
         <intent>
@@ -11,21 +14,25 @@
 
     <application
         android:allowBackup="false"
-        android:icon="@drawable/ic_launcher"
-        android:label="Pebble"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="Pebble OS"
         android:theme="@style/Pebble">
 
         <activity
             android:name=".MainActivity"
-            android:clearTaskOnLaunch="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|layoutDirection|locale"
             android:exported="true"
+            android:label="Pebble OS"
             android:launchMode="singleTask"
+            android:resizeableActivity="true"
             android:stateNotNeeded="true"
             android:windowSoftInputMode="stateHidden|adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.HOME" />
                 <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
     </application>
